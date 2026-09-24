@@ -1,0 +1,472 @@
+.nav-link {
+    color: #334155;
+    background-color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+.nav-link.active {
+    color: white !important;
+    background-color: #0d6efd !important;
+    font-weight: 600;
+}
+
+/* ================================
+   HOME PAGE
+================================ */
+
+.home-container {
+    padding: 20px;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.home-header {
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    border-radius: 16px;
+    padding: 35px 20px;
+    margin-bottom: 25px;
+}
+
+/* ================================
+   KPI GRID
+================================ */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+
+/* ================================
+   KPI CARD
+================================ */
+
+.kpi-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+    transition: all 0.25s ease;
+}
+
+
+/* Hover Effect */
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+
+/* Icon */
+
+.kpi-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+
+/* KPI Title */
+
+.kpi-title {
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+
+/* KPI Value */
+
+.kpi-value {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+
+/* ================================
+   INFORMATION CARD
+================================ */
+
+.info-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid #e5e7eb;
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 992px) {
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 576px) {
+
+    .home-container {
+        padding: 10px;
+    }
+
+
+    .home-header {
+        padding: 25px 15px;
+        border-radius: 12px;
+    }
+
+
+    .home-header h1 {
+        font-size: 28px;
+    }
+
+
+    .home-header p {
+        font-size: 15px !important;
+    }
+
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+
+    .kpi-card {
+        padding: 20px;
+    }
+
+
+    .kpi-value {
+        font-size: 26px;
+    }
+
+
+    .info-card {
+        padding: 20px;
+    }
+
+}
+/* =========================================================
+   GRAPHS
+========================================================= */
+
+.home-container > div:nth-child(3) {
+    background-color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+
+/* Graph labels */
+
+.home-container > div:nth-child(3) > div {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    padding: 10px 5px;
+}
+
+
+/* Graph spacing */
+
+.home-container > div:nth-child(3) .dash-graph {
+    margin-bottom: 15px;
+}
+/* =========================================================
+   GRAPH SECTION
+========================================================= */
+
+.graph-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: all 0.25s ease;
+}
+
+.graph-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+
+/* Graph title */
+
+.graph-card h4 {
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   SUMMARY TABLE
+========================================================= */
+
+.home-container > div:nth-child(4) {
+    background-color: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* Summary table heading */
+
+.home-container > div:nth-child(4) > div {
+    color: #0f172a;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* DataTable */
+
+.home-container > div:nth-child(4) .dash-table-container {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Table header */
+
+.home-container > div:nth-child(4) .dash-header {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #2563eb
+    ) !important;
+
+    color: white !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+}
+
+/* Table cells */
+
+.home-container > div:nth-child(4) .dash-cell {
+    padding: 13px !important;
+    text-align: center !important;
+    font-size: 15px !important;
+    border-color: #e5e7eb !important;
+}
+
+/* Table row hover */
+
+.home-container > div:nth-child(4) .dash-row:hover .dash-cell {
+    background-color: #eff6ff !important;
+}
+
+/* =========================================================
+   GRAPH + TABLE RESPONSIVE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    .graph-card {
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .summary-table-card {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .summary-table-title {
+        font-size: 19px;
+    }
+
+}
+
+/* =========================================
+   STUDENTS PAGE
+========================================= */
+
+.students-container {
+    padding: 20px;
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.students-page-header {
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    color: white;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.students-page-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.students-page-subtitle {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   FILTER CARD
+========================================= */
+
+.student-filter-card {
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.filter-title {
+    color: #0f172a;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   FILTER GRID
+========================================= */
+
+.student-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.student-dropdown {
+    width: 100%;
+}
+
+
+/* =========================================
+   GRAPH GRID
+========================================= */
+
+.student-graphs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.student-graph-card {
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: all 0.25s ease;
+}
+
+.student-graph-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================
+   TABLE CARD
+========================================= */
+
+.student-table-card {
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.student-table-title {
+    color: #0f172a;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .student-filter-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .student-graphs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .students-container {
+        padding: 10px;
+    }
+
+    .students-page-header {
+        padding: 25px 20px;
+        border-radius: 12px;
+    }
+
+    .students-page-title {
+        font-size: 25px;
+    }
+
+    .student-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-filter-card {
+        padding: 20px;
+    }
+
+    .student-graph-card {
+        padding: 10px;
+    }
+
+    .student-table-card {
+        padding: 15px;
+    }
+}
+
