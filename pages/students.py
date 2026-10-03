@@ -160,9 +160,8 @@ layout = html.Div(
             className="student-graphs-grid"
         ),
 
-        # =========================
-        # DATA TABLE
-        # =========================
+        # TABLE CONTENT
+        
         html.Div(
             [
                 html.H4(
@@ -170,31 +169,35 @@ layout = html.Div(
                     className="student-table-title"
                 ),
 
-                dash_table.DataTable( 
-                    id="main_table", 
-                    data=dataframe.df.to_dict("records"), 
+                dash_table.DataTable(
+                    id="main_table",
 
-                    columns=[ 
-                        {"name":"Student_ID", "id":"Student_ID"}, 
-                        {"name":"Student_Name", "id":"Student_Name"}, 
-                        {"name":"Gender", "id":"Gender"}, 
-                        {"name":"Age", "id":"Age"}, 
-                        {"name":"City", "id":"City"}, 
-                        {"name":"Course", "id":"Course"}, 
-                        {"name":"Department", "id":"Department"}, 
-                        {"name":"Admission_Year", "id":"Admission_Year"}, 
-                        {"name":"Pass_Status", "id":"Pass_Status"}, 
-                        {"name":"Placement_Status", "id":"Placement_Status"}, 
-                    ], 
+                    data=dataframe.df.to_dict("records"),
 
-                    page_size=10, 
-                    sort_action="native", 
+                    columns=[
+                        {"name":"Student_ID", "id":"Student_ID"},
+                        {"name":"Student_Name", "id":"Student_Name"},
+                        {"name":"Gender", "id":"Gender"},
+                        {"name":"Age", "id":"Age"},
+                        {"name":"City", "id":"City"},
+                        {"name":"Course", "id":"Course"},
+                        {"name":"Department", "id":"Department"},
+                        {"name":"Admission_Year", "id":"Admission_Year"},
+                        {"name":"Pass_Status", "id":"Pass_Status"},
+                        {"name":"Placement_Status", "id":"Placement_Status"},
+                    ],
+
+                    page_size=10,
+                    sort_action="native",
                     filter_action="native",
 
                     style_table={
                         "overflowX": "auto",
+                        "overflowY": "hidden",
                         "borderRadius": "12px",
-                        "overflow": "hidden"
+                        "overflow": "auto",
+                        "width": "100%",
+                        "minWidth": "100%"
                     },
 
                     style_header={
@@ -202,14 +205,24 @@ layout = html.Div(
                         "color": "white",
                         "fontWeight": "700",
                         "textAlign": "center",
-                        "padding": "12px"
+                        "padding": "12px",
+                        "whiteSpace": "nowrap"
                     },
 
                     style_cell={
                         "textAlign": "center",
                         "padding": "11px",
                         "fontSize": "14px",
-                        "border": "1px solid #e5e7eb"
+                        "border": "1px solid #e5e7eb",
+
+                        # Important for horizontal scrolling
+                        "minWidth": "130px",
+                        "width": "130px",
+                        "maxWidth": "200px",
+
+                        "whiteSpace": "normal",
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis"
                     },
 
                     style_data_conditional=[
@@ -224,8 +237,7 @@ layout = html.Div(
                         }
                     ]
                 )
-            ],
-            className="student-table-card"
+            ]
         )
     ],
     className="students-container"

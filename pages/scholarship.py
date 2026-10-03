@@ -188,76 +188,79 @@ layout = html.Div(
             className="scholarship-chart-grid"
         ),
 
-        # =========================
-        # TABLE
-        # =========================
-        html.Div(
-            [
-                html.H3(
-                    "Scholarship Student Details",
-                    className="scholarship-table-title"
-                ),
+        #Table Content
 
-                dash_table.DataTable(
-                    id="main_scholarship_table",
-                    data=dataframe.df.to_dict("records"),
-                    columns=[
-                        {"name": "Student_ID", "id": "Student_ID"},
-                        {"name": "Student_Name", "id": "Student_Name"},
-                        {"name": "Gender", "id": "Gender"},
-                        {"name": "Department", "id": "Department"},
-                        {"name": "Course", "id": "Course"},
-                        {"name": "Admission_Year", "id": "Admission_Year"},
-                        {"name": "Total_Score", "id": "Total_Score"},
-                        {"name": "Grade", "id": "Grade"},
-                        {"name": "Scholarship", "id": "Scholarship"},
-                    ],
-                    sort_action="native",
-                    filter_action="native",
-                    page_size=10,
+        dash_table.DataTable(
 
-                    style_table={
-                        "overflowX": "auto",
-                        "borderRadius": "12px",
-                        "overflow": "hidden"
-                    },
+            id="main_scholarship_table",
 
-                    style_header={
-                        "backgroundColor": "#0f172a",
-                        "color": "white",
-                        "fontWeight": "bold",
-                        "textAlign": "center",
-                        "padding": "12px"
-                    },
+            data=dataframe.df.to_dict("records"),
 
-                    style_cell={
-                        "textAlign": "center",
-                        "padding": "10px",
-                        "fontFamily": "Arial, sans-serif",
-                        "fontSize": "14px",
-                        "minWidth": "120px"
-                    },
-
-                    style_data={
-                        "backgroundColor": "white",
-                        "borderBottom": "1px solid #e5e7eb"
-                    },
-
-                    style_data_conditional=[
-                        {
-                            "if": {"row_index": "odd"},
-                            "backgroundColor": "#f8fafc"
-                        },
-                        {
-                            "if": {
-                                "filter_query": '{Scholarship} = "Yes"'
-                            },
-                            "backgroundColor": "#ecfdf5"
-                        }
-                    ]
-                )
+            columns=[
+                {"name": "Student_ID", "id": "Student_ID"},
+                {"name": "Student_Name", "id": "Student_Name"},
+                {"name": "Gender", "id": "Gender"},
+                {"name": "Department", "id": "Department"},
+                {"name": "Course", "id": "Course"},
+                {"name": "Admission_Year", "id": "Admission_Year"},
+                {"name": "Total_Score", "id": "Total_Score"},
+                {"name": "Grade", "id": "Grade"},
+                {"name": "Scholarship", "id": "Scholarship"},
             ],
-            className="scholarship-table-card"
+
+            sort_action="native",
+            filter_action="native",
+            page_size=10,
+
+            style_table={
+                "overflowX": "auto",
+                "overflowY": "hidden",
+                "borderRadius": "12px",
+                "width": "100%",
+                "minWidth": "100%"
+            },
+
+            style_header={
+                "backgroundColor": "#0f172a",
+                "color": "white",
+                "fontWeight": "bold",
+                "textAlign": "center",
+                "padding": "12px",
+                "whiteSpace": "nowrap"
+            },
+
+            style_cell={
+                "textAlign": "center",
+                "padding": "10px",
+                "fontFamily": "Arial, sans-serif",
+                "fontSize": "14px",
+
+                "minWidth": "130px",
+                "width": "130px",
+                "maxWidth": "200px",
+
+                "whiteSpace": "nowrap",
+                "overflow": "hidden",
+                "textOverflow": "ellipsis"
+            },
+
+            style_data={
+                "backgroundColor": "white",
+                "borderBottom": "1px solid #e5e7eb"
+            },
+
+            style_data_conditional=[
+                {
+                    "if": {"row_index": "odd"},
+                    "backgroundColor": "#f8fafc"
+                },
+                {
+                    "if": {
+                        "filter_query": '{Scholarship} = "Yes"'
+                    },
+                    "backgroundColor": "#ecfdf5"
+                }
+            ]
         )
     ],
     className="scholarship-container"
