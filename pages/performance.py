@@ -1,7 +1,9 @@
-import dataframe
 import pandas as pd
 import plotly.express as px
-from dash import Dash , html , dcc , register_page , callback ,Input , Output , dash_table
+from dash import (Dash, Input, Output, callback, dash_table, dcc, html,
+                  register_page)
+
+import dataframe
 
 register_page(
     __name__ , 
@@ -130,7 +132,6 @@ layout = html.Div(
                             className="performance-kpi-title"
                         ),
                         html.H3(
-                            f'{dataframe.df["Attendance_Percent"].mean():.2f}%',
                             id="average_attendance_kpi"
                         )
                     ],
@@ -145,7 +146,6 @@ layout = html.Div(
                             className="performance-kpi-title"
                         ),
                         html.H3(
-                            f'{dataframe.df["Assignment_Score"].mean():.2f}',
                             id="average_assignment_score_kpi"
                         )
                     ],
@@ -160,7 +160,6 @@ layout = html.Div(
                             className="performance-kpi-title"
                         ),
                         html.H3(
-                            f'{dataframe.df["Midterm_Score"].mean():.2f}',
                             id="average_midterm_score_kpi"
                         )
                     ],
@@ -175,7 +174,6 @@ layout = html.Div(
                             className="performance-kpi-title"
                         ),
                         html.H3(
-                            f'{dataframe.df["Final_Exam_Score"].mean():.2f}',
                             id="average_final_exam_score_kpi"
                         )
                     ],
@@ -190,7 +188,6 @@ layout = html.Div(
                             className="performance-kpi-title"
                         ),
                         html.H3(
-                            f'{dataframe.df["Project_Score"].mean():.2f}',
                             id="average_project_score_kpi"
                         )
                     ],
@@ -205,7 +202,6 @@ layout = html.Div(
                             className="performance-kpi-title"
                         ),
                         html.H3(
-                            f'{dataframe.df["Total_Score"].mean():.2f}',
                             id="average_total_score_kpi"
                         )
                     ],
@@ -340,6 +336,14 @@ layout = html.Div(
 
 
 @callback(
+    Output("average_attendance_kpi" , "children"),
+    Output("average_assignment_score_kpi" , "children"),
+    Output("average_midterm_score_kpi" , "children"),
+    Output("average_final_exam_score_kpi" , "children"),
+    Output("average_project_score_kpi" , "children"),
+    Output("average_total_score_kpi" , "children"),
+
+
     Output("score_by_subject_graph" , "figure"),
     Output("grade_distribution_graph" , "figure"),
     Output("attendance_vs_total_score" , "figure"),
@@ -368,6 +372,13 @@ def update(dropdown_department , dropdown_course , dropdown_gender , dropdown_ad
         filtered_df = filtered_df[filtered_df["Grade"] == dropdown_grade ]
     if dropdown_pass_status:
         filtered_df = filtered_df[filtered_df["Pass_Status"] == dropdown_pass_status ]
+
+    kpi_card_1 = f"{filtered_df["Attendance_Percent"].mean():.2f}"
+    kpi_card_2 = f'{filtered_df["Assignment_Score"].mean():.2f}'
+    kpi_card_3 = f'{filtered_df["Midterm_Score"].mean():.2f}',
+    kpi_card_4 = f'{filtered_df["Final_Exam_Score"].mean():.2f}'
+    kpi_card_5 = f'{filtered_df["Project_Score"].mean():.2f}'
+    kpi_card_6 = f'{filtered_df["Total_Score"].mean():.2f}'
 
     subject_avg_scores = pd.DataFrame(
         {
@@ -448,10 +459,6 @@ def update(dropdown_department , dropdown_course , dropdown_gender , dropdown_ad
 
 
 
-    return fig_score_by_subject ,  fig_group_distribution , fig_attendance_vs_total_score , fig_average_total_score_by_department , fig_average_total_score_by_admission_year , data
-
-
-
-
+    return kpi_card_1 , kpi_card_2 ,kpi_card_3 , kpi_card_4, kpi_card_5 , kpi_card_6 ,fig_score_by_subject ,  fig_group_distribution , fig_attendance_vs_total_score , fig_average_total_score_by_department , fig_average_total_score_by_admission_year , data
 
 

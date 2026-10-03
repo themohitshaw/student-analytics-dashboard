@@ -162,10 +162,7 @@ layout = html.Div(
                         ),
 
                         html.P(
-                            dataframe.df[
-                                "Student_ID"
-                            ].count(),
-
+                            id = "total_student" ,
                             className="placement-kpi-value"
                         )
                     ],
@@ -182,14 +179,7 @@ layout = html.Div(
                         ),
 
                         html.P(
-                            len(
-                                dataframe.df[
-                                    dataframe.df[
-                                        "Placement_Status"
-                                    ] == "Placed"
-                                ]
-                            ),
-
+                            id = "placed_students",
                             className="placement-kpi-value"
                         )
                     ],
@@ -206,14 +196,7 @@ layout = html.Div(
                         ),
 
                         html.P(
-                            len(
-                                dataframe.df[
-                                    dataframe.df[
-                                        "Placement_Status"
-                                    ] == "Not Placed"
-                                ]
-                            ),
-
+                            id = "not_placed_students",
                             className="placement-kpi-value"
                         )
                     ],
@@ -230,18 +213,7 @@ layout = html.Div(
                         ),
 
                         html.P(
-                            f"{(
-                                len(
-                                    dataframe.df[
-                                        dataframe.df[
-                                            "Placement_Status"
-                                        ] == "Not Placed"
-                                    ]
-                                )
-                                /
-                                len(dataframe.df)
-                            ) * 100} %",
-
+                            id = "placed_rate",
                             className="placement-kpi-value"
                         )
                     ],
@@ -258,10 +230,7 @@ layout = html.Div(
                         ),
 
                         html.P(
-                            f"{dataframe.df[
-                                'Placement_Package_LPA'
-                            ].mean():.2f} LPA",
-
+                            id = "average_package",
                             className="placement-kpi-value"
                         )
                     ],
@@ -278,10 +247,7 @@ layout = html.Div(
                         ),
 
                         html.P(
-                            f"{dataframe.df[
-                                'Placement_Package_LPA'
-                            ].max():.2f} LPA",
-
+                            id = "highest_package",
                             className="placement-kpi-value"
                         )
                     ],
@@ -362,105 +328,105 @@ layout = html.Div(
         ),
 
 
-# =========================================
-# TABLE
-# =========================================
+        # =========================================
+        # TABLE
+        # =========================================
 
-html.Div(
-    [
-        html.H3(
-            "📋 Placement Student Details",
-            className="section-title"
-        ),
+        html.Div(
+            [
+                html.H3(
+                    "📋 Placement Student Details",
+                    className="section-title"
+                ),
 
-        dash_table.DataTable(
-            id="placement_main_table",
+                dash_table.DataTable(
+                    id="placement_main_table",
 
-            data=dataframe.df.to_dict("records"),
+                    data=dataframe.df.to_dict("records"),
 
-            columns=[
-                {
-                    "name": "Student ID",
-                    "id": "Student_ID"
-                },
-                {
-                    "name": "Student Name",
-                    "id": "Student_Name"
-                },
-                {
-                    "name": "Department",
-                    "id": "Department"
-                },
-                {
-                    "name": "Course",
-                    "id": "Course"
-                },
-                {
-                    "name": "Total Score",
-                    "id": "Total_Score"
-                },
-                {
-                    "name": "Grade",
-                    "id": "Grade"
-                },
-                {
-                    "name": "Placement Status",
-                    "id": "Placement_Status"
-                },
-                {
-                    "name": "Placement Package (LPA)",
-                    "id": "Placement_Package_LPA"
-                }
+                    columns=[
+                        {
+                            "name": "Student ID",
+                            "id": "Student_ID"
+                        },
+                        {
+                            "name": "Student Name",
+                            "id": "Student_Name"
+                        },
+                        {
+                            "name": "Department",
+                            "id": "Department"
+                        },
+                        {
+                            "name": "Course",
+                            "id": "Course"
+                        },
+                        {
+                            "name": "Total Score",
+                            "id": "Total_Score"
+                        },
+                        {
+                            "name": "Grade",
+                            "id": "Grade"
+                        },
+                        {
+                            "name": "Placement Status",
+                            "id": "Placement_Status"
+                        },
+                        {
+                            "name": "Placement Package (LPA)",
+                            "id": "Placement_Package_LPA"
+                        }
+                    ],
+
+                    page_size=10,
+
+                    sort_action="native",
+
+                    filter_action="native",
+
+                    style_table={
+                        "overflowX": "auto",
+                        "borderRadius": "12px",
+                        "overflow": "hidden"
+                    },
+
+                    style_header={
+                        "backgroundColor": "#0f172a",
+                        "color": "white",
+                        "fontWeight": "700",
+                        "textAlign": "center",
+                        "padding": "14px"
+                    },
+
+                    style_cell={
+                        "textAlign": "center",
+                        "padding": "12px",
+                        "fontSize": "14px",
+                        "border": "1px solid #e5e7eb"
+                    },
+
+                    style_data_conditional=[
+                        {
+                            "if": {
+                                "row_index": "odd"
+                            },
+                            "backgroundColor": "#f8fafc"
+                        },
+                        {
+                            "if": {
+                                "state": "active"
+                            },
+                            "backgroundColor": "#eff6ff",
+                            "border": "1px solid #2563eb"
+                        }
+                    ]
+                )
+
             ],
 
-            page_size=10,
-
-            sort_action="native",
-
-            filter_action="native",
-
-            style_table={
-                "overflowX": "auto",
-                "borderRadius": "12px",
-                "overflow": "hidden"
-            },
-
-            style_header={
-                "backgroundColor": "#0f172a",
-                "color": "white",
-                "fontWeight": "700",
-                "textAlign": "center",
-                "padding": "14px"
-            },
-
-            style_cell={
-                "textAlign": "center",
-                "padding": "12px",
-                "fontSize": "14px",
-                "border": "1px solid #e5e7eb"
-            },
-
-            style_data_conditional=[
-                {
-                    "if": {
-                        "row_index": "odd"
-                    },
-                    "backgroundColor": "#f8fafc"
-                },
-                {
-                    "if": {
-                        "state": "active"
-                    },
-                    "backgroundColor": "#eff6ff",
-                    "border": "1px solid #2563eb"
-                }
-            ]
+            className="performance-table-card"
         )
-
-    ],
-
-    className="performance-table-card"
-)
 
     ],
 
@@ -473,6 +439,31 @@ html.Div(
 # =========================================================
 
 @callback(
+    Output(
+        "total_student",
+        "children"
+    ),
+    Output(
+        "placed_students",
+        "children"
+    ),
+    Output(
+        "not_placed_students",
+        "children"
+    ),
+    Output(
+        "placed_rate",
+        "children"
+    ),
+    Output(
+        "average_package",
+        "children"
+    ),
+    Output(
+        "highest_package",
+        "children"
+    ),
+    
     Output(
         "placement_status_graph",
         "figure"
@@ -582,6 +573,12 @@ def update(
             == scholarship_year_filter_dropdown
         ]
 
+    kpi_card_1  = f"{len(filtered_df["Student_ID"])}"
+    kpi_card_2 = f"{len(filtered_df[filtered_df["Placement_Status"]=="Placed"])}"
+    kpi_card_3 = f"{len(filtered_df[filtered_df["Placement_Status"]=="Not Placed"])}"
+    kpi_card_4 = f"{((len(filtered_df[filtered_df["Placement_Status"] == "Placed"]))/(len(filtered_df["Student_ID"])))*100:.2f}"
+    kpi_card_5 = f"{filtered_df["Placement_Package_LPA"].mean():.2f} LPA"
+    kpi_card_6 = f"{filtered_df['Placement_Package_LPA'].max():.2f} LPA"
 
     another_dataframe_for_placement = filtered_df[
         filtered_df["Placement_Status"].isin(
@@ -717,6 +714,13 @@ def update(
 
 
     return (
+        kpi_card_1,
+        kpi_card_2,
+        kpi_card_3,
+        kpi_card_4,
+        kpi_card_5,
+        kpi_card_6,
+
         fig_placement,
 
         fig_department,
@@ -729,3 +733,7 @@ def update(
 
         data
     )
+
+
+
+
