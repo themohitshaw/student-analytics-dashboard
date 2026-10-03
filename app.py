@@ -15,7 +15,7 @@ app = Dash(
     external_stylesheets=[
         dbc.themes.BOOTSTRAP
     ],
-    title="student-analytics-dashboard"
+    title="Student Analytics Dashboard"
 )
 
 # App Layout
