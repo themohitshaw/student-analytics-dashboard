@@ -22,6 +22,44 @@ app = Dash(
 
 app.layout = html.Div(
     [
+        # ==========================================
+        # SPLASH SCREEN
+        # ==========================================
+
+        html.Div(
+            [
+                html.Div(
+                    [
+                        html.Div(
+                            "🎓",
+                            className="splash-logo"
+                        ),
+
+                        html.H1(
+                            "Student Analytics",
+                            className="splash-title"
+                        ),
+
+                        html.H3(
+                            "DASHBOARD",
+                            className="splash-subtitle"
+                        ),
+                        html.Div(
+                            className="splash-loader"
+                        ),
+
+                        html.P(
+                            "Loading...",
+                            className="splash-loading-text"
+                        )
+                    ],
+                    className="splash-content"
+                )
+            ],
+            id="splash-screen",
+            className="splash-screen"
+        ),
+
         dcc.Location(
             id = "url"
         ),

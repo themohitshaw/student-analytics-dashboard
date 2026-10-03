@@ -1,3 +1,246 @@
+
+/* ==========================================
+   SPLASH SCREEN
+   ========================================== */
+
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background: linear-gradient(
+        135deg,
+        #f8fafc,
+        #eff6ff
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 99999;
+
+    animation: splashFadeOut 1s ease 2.5s forwards;
+
+    pointer-events: none;
+}
+
+
+/* Splash Content */
+
+.splash-content {
+    text-align: center;
+
+    animation: splashContent 1s ease;
+}
+
+
+/* Logo */
+
+.splash-logo {
+    width: 120px;
+    height: 120px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 65px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #3210b9
+    );
+
+    box-shadow:
+        0 15px 35px rgba(37, 99, 235, 0.25);
+}
+
+
+/* Main Title */
+
+.splash-title {
+    margin: 0;
+
+    font-size: 48px;
+
+    font-weight: 800;
+
+    color: #0f172a;
+
+    letter-spacing: -1px;
+}
+
+
+/* Dashboard */
+
+.splash-subtitle {
+    margin-top: 5px;
+
+    margin-bottom: 15px;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    letter-spacing: 8px;
+
+    color: #10b981;
+}
+
+
+/* Tagline */
+
+.splash-tagline {
+    font-size: 17px;
+
+    color: #64748b;
+
+    margin-bottom: 30px;
+}
+
+
+/* Loading Spinner */
+
+.splash-loader {
+    width: 48px;
+    height: 48px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    border: 5px solid #dbeafe;
+
+    border-top: 5px solid #2563eb;
+
+    border-right: 5px solid #10b981;
+
+    animation: splashSpin 1s linear infinite;
+}
+
+
+/* Loading Text */
+
+.splash-loading-text {
+    margin: 0;
+
+    font-size: 15px;
+
+    color: #475569;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+@keyframes splashSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+@keyframes splashContent {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes splashFadeOut {
+
+    from {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .splash-logo {
+        width: 95px;
+        height: 95px;
+
+        font-size: 50px;
+    }
+
+    .splash-title {
+        font-size: 34px;
+    }
+
+    .splash-subtitle {
+        font-size: 17px;
+        letter-spacing: 6px;
+    }
+
+    .splash-tagline {
+        font-size: 14px;
+
+        padding: 0 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .splash-logo {
+        width: 80px;
+        height: 80px;
+
+        font-size: 42px;
+    }
+
+    .splash-title {
+        font-size: 28px;
+    }
+
+    .splash-subtitle {
+        font-size: 15px;
+        letter-spacing: 4px;
+    }
+
+    .splash-tagline {
+        font-size: 13px;
+    }
+
+}
+
 .nav-link {
     color: #334155;
     background-color: white;
